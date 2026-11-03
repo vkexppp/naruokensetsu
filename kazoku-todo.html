@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>成王建設 やることリスト</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&family=Noto+Sans+JP:wght@400;500;700&display=swap">
+<style>
+:root{
+  --bg:#eef0f1;--panel:#ffffff;--fg:#1b2430;--muted:#5e6b7a;--line:#d6dbe0;
+  --accent:#1f3a5f;--accent-fg:#ffffff;--done:#2e7d4f;--warn:#f2b705;--warn-fg:#3a2e00;--hold-bg:#e6e9ec;--err:#b3261e;
+  --font-display:"Zen Kaku Gothic New","Noto Sans JP","Hiragino Sans","Yu Gothic",sans-serif;
+  --font-body:"Noto Sans JP","Hiragino Sans","Yu Gothic",sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root{--bg:#141a22;--panel:#1d2530;--fg:#eef1f4;--muted:#9aa7b5;--line:#2f3a47;
+    --accent:#7fa6d6;--accent-fg:#0f1722;--done:#7fd3a0;--warn:#f2c94c;--warn-fg:#2a2000;--hold-bg:#222b36;--err:#ff8a80;color-scheme:dark}
+}
+*{box-sizing:border-box}
+html{padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--font-body);font-size:17px;line-height:1.5;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 96px}
+.wrap{max-width:720px;margin:0 auto}
+header{padding-block:24px 8px}
+h1{font-family:var(--font-display);font-weight:900;font-size:1.7rem;margin:0;letter-spacing:.01em;text-wrap:balance}
+.sub{color:var(--muted);font-size:.95rem;margin:4px 0 0}
+.summary{background:var(--accent);color:var(--accent-fg);border-radius:14px;padding:16px 18px;margin-block:16px 24px;display:flex;flex-direction:column;gap:10px}
+.summary .big{font-family:var(--font-display);font-weight:900;font-size:2rem;line-height:1;font-variant-numeric:tabular-nums}
+.summary .big small{font-size:1rem;font-weight:500;opacity:.85;margin-left:6px}
+.bar{height:10px;border-radius:999px;background:rgba(127,127,127,.35);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--warn);border-radius:999px;transition:width .3s}
+.people{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:.95rem;font-variant-numeric:tabular-nums}
+.people b{font-weight:700}
+section{margin-block:0 26px}
+.sechead{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:0 4px 8px}
+.sechead h2{font-family:var(--font-display);font-weight:700;font-size:1.3rem;margin:0}
+.sechead .cnt{color:var(--muted);font-size:.95rem;font-variant-numeric:tabular-nums}
+.list{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.task{display:flex;align-items:center;gap:14px;padding:14px 16px;border-top:1px solid var(--line);min-height:68px}
+.task:first-child{border-top:0}
+.task.hold{background:var(--hold-bg);color:var(--muted)}
+.task.done .title{color:var(--muted);text-decoration:line-through;text-decoration-color:var(--done)}
+.task.top{box-shadow:inset 6px 0 0 var(--warn)}
+.body{flex:1;min-width:0}
+.title{font-weight:500;margin:0;line-height:1.4}
+.meta{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin-top:4px;font-size:.85rem;color:var(--muted)}
+.chip{display:inline-block;border-radius:999px;padding:1px 9px;font-size:.78rem;font-weight:700;line-height:1.6}
+.chip.top{background:var(--warn);color:var(--warn-fg)}
+.chip.low,.chip.hold,.chip.note{background:var(--hold-bg);color:var(--muted);font-weight:500}
+.chip.donedate{color:var(--done);font-weight:700}
+button{font-family:inherit;font-size:1rem;cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:3px solid var(--warn);outline-offset:2px}
+.check{flex:none;width:48px;height:48px;border-radius:12px;border:2px solid var(--line);background:var(--panel);display:grid;place-items:center;padding:0;color:transparent}
+.check svg{width:26px;height:26px;stroke:currentColor;fill:none;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
+.task.done .check{background:var(--done);border-color:var(--done);color:#fff}
+.task.hold .check{opacity:.6}
+.counter{flex:none;display:flex;align-items:center;gap:6px}
+.counter button{width:48px;height:48px;border-radius:12px;border:2px solid var(--line);background:var(--panel);color:var(--fg);font-size:1.6rem;font-weight:700;line-height:1;padding:0}
+.counter button:active{background:var(--hold-bg)}
+.counter .num{min-width:3.2ch;text-align:center;font-family:var(--font-display);font-weight:900;font-size:1.7rem;font-variant-numeric:tabular-nums;line-height:1}
+.counter .unit{font-size:.85rem;color:var(--muted);margin-left:-2px;align-self:flex-end;padding-bottom:4px}
+.task.counted .num{color:var(--accent)}
+.status{position:fixed;left:0;right:0;bottom:0;padding:12px max(16px,env(safe-area-inset-right,0px)) calc(12px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));
+  background:var(--accent);color:var(--accent-fg);font-weight:700;text-align:center;z-index:20}
+.status.err{background:var(--err);color:#fff}
+.status[hidden]{display:none}
+body.busy .list{pointer-events:none;opacity:.7}
+.notice{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px;margin-top:16px;color:var(--muted)}
+.notice b{color:var(--fg)}
+footer{color:var(--muted);font-size:.85rem;padding-block:8px 24px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+footer button{background:none;border:1px solid var(--line);border-radius:999px;padding:4px 14px;color:var(--muted);font-size:.85rem}
+@media (prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"><div class="notice">読み込み中…</div></div>
+<div class="status" id="status" hidden></div>
+
+<script>
+/* ★ ここに Apps Script の「ウェブアプリURL」を貼る（https://script.google.com/macros/s/…/exec） */
+var API_URL = "https://script.google.com/macros/s/AKfycby9PZ9ntGxt5zyB8JiNPr9djHJV1m6vJfKLEZn9Ynd-6gFKrl9pOxOMH0PeS9DIIkOOnA/exec";
+
+(function(){
+  var app = document.getElementById("app");
+  var statusEl = document.getElementById("status");
+  var state = null, busy = false;
+  var PEOPLE_ORDER = ["姉","父","母"];
+
+  function esc(s){ return String(s==null?"":s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];}); }
+  function md(iso){ if(!iso) return ""; var p=String(iso).split("-"); return p.length===3 ? (+p[1])+"/"+(+p[2]) : iso; }
+  function showStatus(text, err){ statusEl.textContent=text; statusEl.className="status"+(err?" err":""); statusEl.hidden=false; }
+  function hideStatus(){ statusEl.hidden=true; }
+
+  function groupByPerson(tasks){
+    var map = {}, order = [];
+    tasks.forEach(function(t){
+      if(!map[t.person]){ map[t.person]=[]; order.push(t.person); }
+      map[t.person].push(t);
+    });
+    order.sort(function(a,b){
+      var ia=PEOPLE_ORDER.indexOf(a), ib=PEOPLE_ORDER.indexOf(b);
+      return (ia<0?99:ia)-(ib<0?99:ib);
+    });
+    return order.map(function(n){ return {name:n, tasks:map[n]}; });
+  }
+  function stats(tasks){
+    var checks = tasks.filter(function(t){return t.type==="check";});
+    return {done: checks.filter(function(t){return t.done;}).length, total: checks.length};
+  }
+  function tagChip(t){
+    if(t.tag==="top") return '<span class="chip top">最重要</span>';
+    if(t.tag==="low") return '<span class="chip low">低優先度</span>';
+    if(t.tag==="hold") return '<span class="chip hold">保留中</span>';
+    return "";
+  }
+
+  function render(){
+    var people = groupByPerson(state.tasks);
+    var all = {done:0,total:0};
+    var peopleLine = people.map(function(p){
+      var s = stats(p.tasks); all.done+=s.done; all.total+=s.total;
+      return '<span><b>'+esc(p.name)+'</b> '+s.done+'/'+s.total+'</span>';
+    }).join("");
+    var pct = all.total ? Math.round(all.done/all.total*100) : 0;
+    var html = '<header><h1>成王建設 やることリスト</h1>'+
+      '<p class="sub">済んだら ✓ を押す／件数は ＋ を押す。押すと自動で保存されます。</p></header>'+
+      '<div class="summary"><div class="big">'+all.done+' <small>/ '+all.total+' 件 完了</small></div>'+
+      '<div class="bar"><i style="width:'+pct+'%"></i></div><div class="people">'+peopleLine+'</div></div>';
+
+    people.forEach(function(p){
+      var s = stats(p.tasks);
+      html += '<section><div class="sechead"><h2>'+esc(p.name)+'</h2><span class="cnt">'+s.done+' / '+s.total+' 件 完了</span></div><div class="list">';
+      p.tasks.forEach(function(t){
+        var cls = "task"+(t.tag==="hold"?" hold":"")+(t.tag==="top"?" top":"")+(t.done?" done":"")+(t.type==="count"&&t.count>0?" counted":"");
+        html += '<div class="'+cls+'">';
+        if(t.type==="check"){
+          html += '<button class="check" data-act="toggle" data-id="'+esc(t.id)+'" aria-pressed="'+(t.done?"true":"false")+'" aria-label="完了にする"><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg></button>';
+          html += '<div class="body"><p class="title">'+esc(t.title)+'</p><div class="meta">'+tagChip(t)+
+            (t.note?'<span class="chip note">'+esc(t.note)+'</span>':'')+
+            (t.done&&t.doneAt?'<span class="chip donedate">'+md(t.doneAt)+' 完了</span>':'')+'</div></div>';
+        } else {
+          html += '<div class="body"><p class="title">'+esc(t.title)+'</p><div class="meta">'+tagChip(t)+
+            (t.note?'<span>'+esc(t.note)+'</span>':'')+
+            (t.at?'<span>最終更新 '+md(t.at)+'</span>':'')+'</div></div>';
+          html += '<div class="counter"><button data-act="dec" data-id="'+esc(t.id)+'" aria-label="1件減らす">−</button>'+
+            '<span class="num">'+(t.count||0)+'</span><span class="unit">'+esc(t.unit||"件")+'</span>'+
+            '<button data-act="inc" data-id="'+esc(t.id)+'" aria-label="1件増やす">＋</button></div>';
+        }
+        html += '</div>';
+      });
+      html += '</div></section>';
+    });
+    html += '<footer><span>最終保存：'+esc(state.updatedAt||"—")+'</span><button data-act="reload">最新に更新</button></footer>';
+    app.innerHTML = html;
+  }
+
+  function find(id){ for(var i=0;i<state.tasks.length;i++) if(state.tasks[i].id===id) return state.tasks[i]; return null; }
+
+  async function api(method, payload){
+    var opts = {method:method, cache:"no-store"};
+    if(payload) opts.body = JSON.stringify(payload);   /* text/plain なので CORS のプリフライト不要 */
+    var res = await fetch(API_URL, opts);
+    if(!res.ok) throw new Error("HTTP "+res.status);
+    var data = await res.json();
+    if(data.error) throw new Error(data.error);
+    return data;
+  }
+
+  async function load(){
+    if(!API_URL){
+      app.innerHTML = '<div class="notice"><b>設定が未完了です。</b><br>index.html の先頭にある <b>API_URL</b> に Apps Script のウェブアプリURLを貼ってください。</div>';
+      return;
+    }
+    try{ state = await api("GET"); render(); hideStatus(); }
+    catch(e){ app.innerHTML = '<div class="notice"><b>読み込めませんでした。</b><br>電波の良いところでもう一度開いてください。<br><small>'+esc(e.message)+'</small></div>'; }
+  }
+
+  async function send(payload, label){
+    busy = true; document.body.classList.add("busy"); showStatus("保存中…");
+    try{
+      state = await api("POST", payload); render();
+      showStatus(label+" 保存しました"); setTimeout(hideStatus, 1800);
+    }catch(e){
+      showStatus("保存できませんでした。もう一度押してください", true);
+      try{ state = await api("GET"); render(); }catch(_){}
+    }finally{ busy=false; document.body.classList.remove("busy"); }
+  }
+
+  app.addEventListener("click", function(e){
+    var b = e.target.closest("button[data-act]"); if(!b || busy) return;
+    var act = b.getAttribute("data-act");
+    if(act==="reload"){ load(); return; }
+    var t = find(b.getAttribute("data-id")); if(!t) return;
+    if(act==="toggle"){ t.done=!t.done; render(); send({id:t.id, done:t.done}, "✓"); }
+    else if(act==="inc"){ t.count=(t.count||0)+1; render(); send({id:t.id, count:t.count}, "＋1"); }
+    else if(act==="dec"){ t.count=Math.max(0,(t.count||0)-1); render(); send({id:t.id, count:t.count}, "−1"); }
+  });
+
+  load();
+})();
+</script>
+</body>
+</html>
