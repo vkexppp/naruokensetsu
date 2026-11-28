@@ -3,14 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>補助金 申請準備ナビ｜松山市の解体補助金 必要書類リストを自動作成｜成王建設</title>
+<title>質問に答えるだけ！補助金「やることリスト」作成｜松山市の解体補助金｜成王建設</title>
 <meta name="description" content="松山市の解体補助金（老朽危険空家除却事業）の申請準備を無料でお手伝い。質問に答えるだけで、あなた専用の必要書類チェックリスト・取り方ガイド・記入見本・スケジュールを自動作成します。">
 <link rel="canonical" href="https://naruo-kaitai.com/hojokin-navi.html">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="favicon.png">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://naruo-kaitai.com/hojokin-navi.html">
-<meta property="og:title" content="補助金 申請準備ナビ｜松山市の解体補助金 必要書類リストを自動作成｜成王建設">
+<meta property="og:title" content="質問に答えるだけ！補助金「やることリスト」作成">
 <meta property="og:description" content="松山市の解体補助金（老朽危険空家除却事業）の申請準備を無料でお手伝い。質問に答えるだけで、あなた専用の必要書類チェックリスト・取り方ガイド・記入見本・スケジュールを自動作成します。">
 <meta property="og:image" content="https://naruo-kaitai.com/600004693690679420.jpg">
 <meta property="og:site_name" content="株式会社成王建設">
@@ -135,8 +135,8 @@
 
 <div class="pagehead">
   <div class="wrap">
-    <span class="tag">補助金 申請準備ナビ</span>
-    <h1>補助金の申請準備、<br>質問に答えるだけ。</h1>
+    <span class="tag">補助金「やることリスト」</span>
+    <h1>質問に答えるだけ！<br>補助金「やることリスト」作成</h1>
     <p>松山市の「老朽危険空家除却事業」向け。下の質問に答えるだけで、<b>あなた専用の必要書類チェックリスト・取り方ガイド・記入見本・スケジュール</b>ができあがります。無料でご利用いただけます。</p>
     <p class="note">※ 令和8年度の制度概要にもとづきます。年度により内容・受付期間が変わります。</p>
   </div>
@@ -202,14 +202,14 @@ try{
           <input type="email" id="k-email" placeholder="メールアドレス">
         </div>
       </div>
-      <button class="go" onclick="kMake()">申請準備ナビを作成する（無料）</button>
+      <button class="go" onclick="kMake()">「やることリスト」を作成する（無料）</button>
       <p id="err">住所・各質問・お名前・メールアドレスをご確認ください</p>
     </div>
 
     <!-- ===== 生成されるキット ===== -->
     <div id="kit">
       <div class="kit-head">
-        <p class="cap">あなた専用・補助金 申請準備ナビ</p>
+        <p class="cap">あなた専用・補助金「やることリスト」</p>
         <h2 id="kit-title"></h2>
         <p id="kit-max" style="font-size:14px"></p>
         <div id="kit-warns"></div>
@@ -287,17 +287,22 @@ try{
 
     // 書類リスト
     const docs=[
-      ['交付申請書（様式第1号）','<a href="https://www.city.matsuyama.ehime.jp/kurashi/kurashi/hojokin/akiyajokyaku.html" target="_blank" rel="noopener" style="color:var(--orange-deep);font-weight:700;text-decoration:underline">松山市「老朽危険空家除却事業」公式ページ</a>からWord/PDFでダウンロードできます（最新の受付状況もこのページで確認できます）。書き方は下の②の記入見本のとおり。事前相談のときに紙でもらうこともできます。','you'],
+      ['交付申請書（様式第1号）','<a href="https://www.city.matsuyama.ehime.jp/kurashi/kurashi/hojokin/akiyajokyaku.html" target="_blank" rel="noopener" style="color:var(--orange-deep);font-weight:700;text-decoration:underline">松山市の公式ページ</a>からWord/PDFでダウンロードできます（市の記入例PDFもあります）。書き方は下の②の記入見本のとおり。','you'],
+      ['確約書（様式第2号）','公式ページからダウンロード。内容を確認して署名するだけです。','you'],
+      ['銀行等口座番号確認書','公式ページからダウンロード。補助金の振込先口座を、通帳を見ながら記入します。','you'],
       ['住民票','市役所市民課で取得。マイナンバーカードがあればコンビニでも取れます（数百円）。','you'],
       ['登記事項証明書 または 固定資産公課証明書','登記事項証明書は法務局（オンライン請求も可）。公課証明書は市役所の資産税担当窓口。','you'],
       ['市税の完納証明書','市役所の納税担当窓口で取得。','you'],
-      ['銀行口座の確認書類','補助金の振込先。通帳のコピーなどでOK。','you'],
-      ['確約書（市の様式）','事前相談のときにもらえます。署名するだけです。','you'],
       ['建物の写真（外観・傷んでいる箇所）','当社が現地調査のときに撮影します。ご自身で用意する必要はありません。','us'],
       ['位置図（地図）','当社が用意します。','us'],
-      ['解体工事の見積書','当社が無料で作成します。','us']
+      ['解体工事の見積書','当社が無料で作成します。','us'],
+      ['【工事のあと】実績報告書（様式第7号）','工事が終わったら提出します。公式ページに様式と記入例があります。書き方は当社がサポートします。','you'],
+      ['【工事のあと】補助金交付請求書（様式第8号）','実績報告のあと、補助金の振込を受けるために提出します。当社がサポートします。','you'],
+      ['【工事のあと】工事完了の写真','当社が撮影してお渡しします。','us']
     ];
-    if(owner==='相続')docs.splice(2,0,['戸籍謄本（相続関係がわかるもの）','名義人が亡くなっている場合に必要。本籍地の市区町村役場で取得（広域交付制度で松山市役所でも取れる場合があります）。','you']);
+    if(owner==='相続')docs.splice(3,0,['戸籍謄本（相続関係がわかるもの）','名義人が亡くなっている場合に必要。本籍地の市区町村役場で取得（広域交付制度で松山市役所でも取れる場合があります）。','you']);
+    if(owner==='共有・その他')docs.splice(3,0,['同意書（共有者・法定相続人・抵当権者などがいる場合）','公式ページからダウンロード。関係者の方に署名してもらいます。','you']);
+    docs.splice(6,0,['委任状（様式第3号）※ご本人以外が窓口に行く場合のみ','ご家族などが代わりに提出するときに必要です。公式ページからダウンロード。','you']);
     document.getElementById('kit-docs').innerHTML=docs.map(d=>'<div class="doc"><span class="cb"></span><div><b>'+d[0]+'<span class="who '+d[2]+'">'+(d[2]==='you'?'ご本人':'成王建設')+'</span></b><small>'+d[1]+'</small></div></div>').join('');
 
     // 記入見本
@@ -315,7 +320,7 @@ try{
     try{
       fetch('https://formsubmit.co/ajax/naruo.kaitai@gmail.com',{
         method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
-        body:JSON.stringify({_subject:'【松山解体ガイド】補助金 申請準備ナビ作成',_template:'table',
+        body:JSON.stringify({_subject:'【松山解体ガイド】補助金「やることリスト」作成',_template:'table',
           お名前:name,メールアドレス:email,物件住所:addr,島しょ部:island?'はい（上限160万円）':'いいえ（上限100万円）',
           空き家期間:vacant,名義:owner,市税滞納:tax,傷み具合:damage})
       }).catch(()=>{});
