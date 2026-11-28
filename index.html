@@ -68,7 +68,9 @@
         { "@type": "SiteNavigationElement", "position": 9, "name": "対応工事", "url": "https://naruo-kaitai.com/#service" },
         { "@type": "SiteNavigationElement", "position": 10, "name": "よくあるご質問", "url": "https://naruo-kaitai.com/#faq" },
         { "@type": "SiteNavigationElement", "position": 11, "name": "会社案内", "url": "https://naruo-kaitai.com/#about" },
-        { "@type": "SiteNavigationElement", "position": 12, "name": "お問い合わせ", "url": "https://naruo-kaitai.com/#contact" }
+        { "@type": "SiteNavigationElement", "position": 12, "name": "お問い合わせ", "url": "https://naruo-kaitai.com/#contact" },
+        { "@type": "SiteNavigationElement", "position": 13, "name": "補助金 申請準備ナビ", "url": "https://naruo-kaitai.com/hojokin-navi.html" },
+        { "@type": "SiteNavigationElement", "position": 14, "name": "お役立ちコラム", "url": "https://naruo-kaitai.com/column.html" }
       ]
     }
     </script>
@@ -123,6 +125,7 @@
                 <a href="#subsidy" class="hover:text-slate-900 transition-colors">補助金情報</a>
                 <a href="#service" class="hover:text-slate-900 transition-colors">対応工事</a>
                 <a href="#faq" class="hover:text-slate-900 transition-colors">よくあるご質問</a>
+                <a href="column.html" class="hover:text-slate-900 transition-colors">コラム</a>
                 <a href="#about" class="hover:text-slate-900 transition-colors">会社案内</a>
                 <a href="https://www.instagram.com/naruo.kaitai/" target="_blank" class="hover:text-pink-600 transition-colors flex items-center">
                     <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
@@ -147,6 +150,7 @@
         <a href="#subsidy" class="mobile-link">補助金情報</a>
         <a href="#service" class="mobile-link">対応工事</a>
         <a href="#faq" class="mobile-link">よくあるご質問</a>
+        <a href="column.html" class="mobile-link">コラム</a>
         <a href="#about" class="mobile-link">会社案内</a>
         <a href="#contact" class="mobile-link bg-slate-900 text-white px-8 py-4 rounded-sm mt-4 shadow-lg text-lg">お問い合わせ</a>
     </div>
@@ -160,16 +164,19 @@
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
                     愛媛県全域・松山の解体
                 </span>
-                <h2 class="serif font-bold leading-[1.3] text-[2.4rem] md:text-7xl mb-8">
+                <h2 class="serif font-bold leading-[1.3] text-[2.4rem] md:text-7xl mb-5">
                     愛媛の、<br>紳士な解体。
                 </h2>
+                <p class="serif text-base md:text-2xl font-bold tracking-wider mb-8 text-white">
+                    解体費用、<span class="text-[#ffd7c2]">AI</span>が60秒で自動査定。<br class="md:hidden">補助金は最大100万円。
+                </p>
                 <div class="flex flex-col sm:flex-row gap-3">
-                    <a href="#simulator" class="inline-flex items-center justify-center gap-2 bg-white text-slate-900 px-7 py-4 rounded-sm font-bold tracking-wider shadow-xl hover:bg-slate-100 transition-colors">
-                        まずは費用の目安を見る
+                    <a href="#simulator" class="inline-flex items-center justify-center gap-2 bg-[#890a1e] text-white px-7 py-4 rounded-sm font-bold tracking-wider shadow-xl hover:bg-[#6f0818] transition-colors">
+                        AIで費用を査定する（60秒・無料）
                         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
                     </a>
                     <a href="#subsidy" class="inline-flex items-center justify-center gap-2 bg-white text-slate-900 px-7 py-4 rounded-sm font-bold tracking-wider shadow-xl hover:bg-slate-100 transition-colors">
-                        補助金について知る
+                        補助金で最大100万円
                         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
                     </a>
                 </div>
@@ -178,78 +185,160 @@
     </section>
     <!-- ===== 見積シミュレーション ===== -->
     <section id="simulator" class="py-16 md:py-28 px-6 bg-dark text-white">
+        <style>
+            .w-panel{display:none}
+            .w-panel.on{display:block;animation:wizin .3s ease}
+            @keyframes wizin{from{opacity:0;transform:translateX(12px)}to{opacity:1;transform:none}}
+            .w-pick.sel{border-color:#890a1e !important;background:#f9eef0}
+            .w-opt .w-chk{width:20px;height:20px;border:2px solid #cbd5e1;border-radius:4px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:12px;font-weight:bold;flex:0 0 20px}
+            .w-opt.on{border-color:#0f172a !important;background:#f8fafc}
+            .w-opt.on .w-chk{background:#0f172a;border-color:#0f172a}
+            #col-latest .card{display:flex;align-items:center;gap:14px;background:#fff;border:2px solid #e2e8f0;border-radius:8px;padding:16px 16px 16px 20px;margin-bottom:12px;box-shadow:0 2px 8px rgba(15,23,42,.05);transition:border-color .15s}
+            #col-latest .card:hover{border-color:#890a1e}
+            #col-latest .card .body{flex:1;min-width:0;display:block}
+            #col-latest .card .date{font-size:11px;color:#94a3b8;display:block;text-align:left}
+            #col-latest .card .t{display:block;font-weight:700;font-size:15px;color:#0f172a;line-height:1.75;margin-top:2px;font-family:'Shippori Mincho',serif;text-align:left}
+            #col-latest .card .arrow{flex:0 0 36px;height:36px;border-radius:50%;background:#890a1e;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700}
+        </style>
         <div class="max-w-3xl mx-auto">
             <div class="fade-in text-center mb-10">
                 <div class="relative inline-block">
-                    <h3 class="text-3xl md:text-4xl font-bold serif">見積シミュレーション</h3>
-                    <span class="badge-tilt absolute -top-5 -right-8 md:-right-14 text-[#ffd7c2] text-sm md:text-base font-bold serif whitespace-nowrap">最短30秒！</span>
+                    <h3 class="text-3xl md:text-4xl font-bold serif">AIかんたん査定</h3>
+                    <span class="badge-tilt absolute -top-5 -right-8 md:-right-14 text-[#ffd7c2] text-sm md:text-base font-bold serif whitespace-nowrap">約60秒！</span>
                 </div>
                 <p class="text-slate-300 text-sm md:text-base leading-[2] tracking-wider mt-6">
-                    選んで入力するだけで、解体費用の目安がわかります。<br>
-                    これまでの施工実績データから自動で算出します。
+                    質問に1つずつ答えるだけで、解体費用の目安がわかります。<br>
+                    これまでの施工実績データからAIが自動で算出します。
                 </p>
             </div>
             <div class="fade-in bg-white text-slate-900 rounded-lg shadow-2xl overflow-hidden">
                 <img src="社長吹き出し写真.png" alt="代表 菅 正行からのご案内" class="block w-full h-auto">
               <div class="p-6 md:p-10">
+                <div class="flex items-center gap-3 mb-7">
+                    <span class="serif font-bold text-sm text-[#890a1e] whitespace-nowrap">STEP <span id="w-no">1</span>/6</span>
+                    <div class="flex-1 h-2 bg-slate-100 rounded-full overflow-hidden"><span id="w-bar" class="block h-full bg-[#890a1e] rounded-full" style="width:17%;transition:width .3s"></span></div>
+                </div>
+
                 <!-- STEP1 構造 -->
-                <div class="mb-8">
-                    <p class="flex items-center gap-3 mb-4"><span class="bg-slate-900 text-white text-xs font-bold w-7 h-7 flex items-center justify-center rounded-full serif">1</span><span class="text-base font-bold serif">建物の構造</span></p>
-                    <div class="grid grid-cols-2 md:grid-cols-4 gap-3" id="sim-structs">
-                        <button type="button" data-rate="50000" data-name="木造" class="struct-card active rounded-md py-5 px-3 text-center" onclick="simSelectStruct(this)"><span class="block font-bold text-base md:text-lg">木造</span><span class="struct-sub block text-[10px] mt-1.5">住宅・空き家</span></button>
-                        <button type="button" data-rate="70000" data-name="軽量鉄骨" class="struct-card rounded-md py-5 px-3 text-center" onclick="simSelectStruct(this)"><span class="block font-bold text-base md:text-lg">軽量鉄骨</span><span class="struct-sub block text-[10px] mt-1.5">プレハブ・アパート</span></button>
-                        <button type="button" data-rate="80000" data-name="鉄骨造" class="struct-card rounded-md py-5 px-3 text-center" onclick="simSelectStruct(this)"><span class="block font-bold text-base md:text-lg">鉄骨造</span><span class="struct-sub block text-[10px] mt-1.5">店舗・工場</span></button>
-                        <button type="button" data-rate="90000" data-name="RC造" class="struct-card rounded-md py-5 px-3 text-center" onclick="simSelectStruct(this)"><span class="block font-bold text-base md:text-lg">RC造</span><span class="struct-sub block text-[10px] mt-1.5">ビル・マンション</span></button>
+                <div class="w-panel on" id="w-p1">
+                    <p class="text-base md:text-lg font-bold serif mb-5">壊したい建物は、どれに近いですか？</p>
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-3" id="w-structs">
+                        <button type="button" data-low="40000" data-high="50000" data-name="木造" class="w-pick rounded-md py-5 px-3 text-center border-2 border-slate-200 transition-colors" onclick="wStruct(this)"><span class="block font-bold text-base md:text-lg">木造</span><span class="block text-[10px] mt-1.5 text-slate-400">住宅・空き家</span></button>
+                        <button type="button" data-low="50000" data-high="70000" data-name="軽量鉄骨" class="w-pick rounded-md py-5 px-3 text-center border-2 border-slate-200 transition-colors" onclick="wStruct(this)"><span class="block font-bold text-base md:text-lg">軽量鉄骨</span><span class="block text-[10px] mt-1.5 text-slate-400">プレハブ・アパート</span></button>
+                        <button type="button" data-low="50000" data-high="70000" data-name="鉄骨造" class="w-pick rounded-md py-5 px-3 text-center border-2 border-slate-200 transition-colors" onclick="wStruct(this)"><span class="block font-bold text-base md:text-lg">鉄骨造</span><span class="block text-[10px] mt-1.5 text-slate-400">店舗・工場</span></button>
+                        <button type="button" data-low="70000" data-high="100000" data-name="RC造" class="w-pick rounded-md py-5 px-3 text-center border-2 border-slate-200 transition-colors" onclick="wStruct(this)"><span class="block font-bold text-base md:text-lg">RC造</span><span class="block text-[10px] mt-1.5 text-slate-400">ビル・マンション</span></button>
                     </div>
                 </div>
-                <!-- STEP2 面積 -->
-                <div class="mb-8">
-                    <p class="flex items-center gap-3 mb-4"><span class="bg-slate-900 text-white text-xs font-bold w-7 h-7 flex items-center justify-center rounded-full serif">2</span><span class="text-base font-bold serif">延床面積</span></p>
-                    <div class="flex items-center gap-3 flex-wrap">
-                        <input type="number" id="sim-area" min="0" inputmode="decimal" placeholder="例：30" oninput="simCalc()" class="w-32 md:w-40 border-2 border-slate-300 rounded-sm px-4 py-3 text-lg font-bold focus:border-slate-900 focus:outline-none">
-                        <div class="inline-flex border border-slate-300 rounded-sm overflow-hidden text-sm font-bold">
-                            <button type="button" id="sim-unit-tsubo" class="px-4 py-3 bg-slate-900 text-white" onclick="simSetUnit('tsubo')">坪</button>
-                            <button type="button" id="sim-unit-sqm" class="px-4 py-3 bg-white text-slate-500" onclick="simSetUnit('sqm')">㎡</button>
+
+                <!-- STEP2 階数 -->
+                <div class="w-panel" id="w-p2">
+                    <p class="text-base md:text-lg font-bold serif mb-5">建物は何階建てですか？</p>
+                    <div class="grid grid-cols-3 gap-3" id="w-floors">
+                        <button type="button" class="w-pick rounded-md py-5 px-3 text-center border-2 border-slate-200 font-bold transition-colors" onclick="wPick(this,'w-floors');W.floors=1;wNext(3)">平屋</button>
+                        <button type="button" class="w-pick rounded-md py-5 px-3 text-center border-2 border-slate-200 font-bold transition-colors" onclick="wPick(this,'w-floors');W.floors=2;wNext(3)">2階建て</button>
+                        <button type="button" class="w-pick rounded-md py-5 px-3 text-center border-2 border-slate-200 font-bold transition-colors" onclick="wPick(this,'w-floors');W.floors=3;wNext(3)">3階建て以上</button>
+                    </div>
+                    <div class="flex justify-between items-center mt-6"><button type="button" class="text-slate-400 text-sm font-bold" onclick="wNext(1)">← 前にもどる</button><span></span></div>
+                </div>
+
+                <!-- STEP3 広さ -->
+                <div class="w-panel" id="w-p3">
+                    <p class="text-base md:text-lg font-bold serif mb-1">建物の広さを教えてください</p>
+                    <p class="text-xs text-slate-400 mb-5">わからなければ「間取りから選ぶ」でOKです</p>
+                    <div class="flex gap-2 mb-5">
+                        <button type="button" id="w-tab-tsubo" class="flex-1 py-3 rounded-full border-2 border-slate-900 bg-slate-900 text-white font-bold text-sm" onclick="wSizeMode('tsubo')">坪数で入力</button>
+                        <button type="button" id="w-tab-madori" class="flex-1 py-3 rounded-full border-2 border-slate-200 bg-white text-slate-500 font-bold text-sm" onclick="wSizeMode('madori')">間取りから選ぶ</button>
+                    </div>
+                    <div id="w-size-tsubo">
+                        <div class="flex items-center gap-3 flex-wrap">
+                            <input type="number" id="w-area" min="0" inputmode="decimal" placeholder="例：30" class="w-32 md:w-40 border-2 border-slate-300 rounded-sm px-4 py-3 text-lg font-bold focus:border-slate-900 focus:outline-none">
+                            <div class="inline-flex border border-slate-300 rounded-sm overflow-hidden text-sm font-bold">
+                                <button type="button" id="w-unit-tsubo" class="px-4 py-3 bg-slate-900 text-white" onclick="wUnit('tsubo')">坪</button>
+                                <button type="button" id="w-unit-sqm" class="px-4 py-3 bg-white text-slate-500" onclick="wUnit('sqm')">㎡</button>
+                            </div>
                         </div>
-                        <span class="text-xs text-slate-400">（1坪 ≒ 3.3㎡）</span>
+                        <p class="text-xs text-slate-500 bg-slate-50 rounded-md px-4 py-3 mt-4 leading-relaxed">毎年届く「固定資産税の納税通知書」に床面積（㎡）が載っています。</p>
+                    </div>
+                    <div id="w-size-madori" style="display:none">
+                        <div class="grid grid-cols-2 md:grid-cols-5 gap-3" id="w-madoris">
+                            <button type="button" class="w-pick rounded-md py-4 px-2 text-center border-2 border-slate-200 font-bold text-sm transition-colors" onclick="wPick(this,'w-madoris');wMadori('2DK以下')">2DK以下</button>
+                            <button type="button" class="w-pick rounded-md py-4 px-2 text-center border-2 border-slate-200 font-bold text-sm transition-colors" onclick="wPick(this,'w-madoris');wMadori('3DK')">3DK</button>
+                            <button type="button" class="w-pick rounded-md py-4 px-2 text-center border-2 border-slate-200 font-bold text-sm transition-colors" onclick="wPick(this,'w-madoris');wMadori('3LDK')">3LDK</button>
+                            <button type="button" class="w-pick rounded-md py-4 px-2 text-center border-2 border-slate-200 font-bold text-sm transition-colors" onclick="wPick(this,'w-madoris');wMadori('4LDK')">4LDK</button>
+                            <button type="button" class="w-pick rounded-md py-4 px-2 text-center border-2 border-slate-200 font-bold text-sm transition-colors" onclick="wPick(this,'w-madoris');wMadori('5LDK以上')">5LDK以上</button>
+                        </div>
+                        <p id="madori-est" class="serif font-bold text-[#890a1e] text-sm mt-4" style="display:none"></p>
+                    </div>
+                    <div class="flex justify-between items-center mt-6">
+                        <button type="button" class="text-slate-400 text-sm font-bold" onclick="wNext(2)">← 前にもどる</button>
+                        <button type="button" class="bg-[#890a1e] text-white px-8 py-3.5 rounded-sm font-bold tracking-wider hover:bg-[#6f0818] transition-colors" onclick="wCheckSize()">次へ →</button>
                     </div>
                 </div>
-                <!-- STEP3 条件 -->
-                <div class="mb-8">
-                    <p class="flex items-center gap-3 mb-4"><span class="bg-slate-900 text-white text-xs font-bold w-7 h-7 flex items-center justify-center rounded-full serif">3</span><span class="text-base font-bold serif">当てはまる条件<span class="text-xs font-normal text-slate-400 ml-1">（任意・複数可）</span></span></p>
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3" id="sim-options">
-                        <div class="sim-opt-l flex items-center gap-3 p-3.5 rounded-sm border-[1.5px] border-slate-200" data-add="0.15" data-label="アスベストの可能性" data-on="0" onclick="simToggleOpt(this)"><span class="sim-check-l w-5 h-5 rounded-sm border-2 border-slate-300 flex items-center justify-center shrink-0"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" style="opacity:0"><path d="M20 6 9 17l-5-5"/></svg></span><span class="text-sm">アスベスト含有の可能性<span class="block text-[10px] text-slate-400">古い外壁・屋根材／別途調査</span></span></div>
-                        <div class="sim-opt-l flex items-center gap-3 p-3.5 rounded-sm border-[1.5px] border-slate-200" data-add="0.10" data-label="ブロック塀・外構が多い" data-on="0" onclick="simToggleOpt(this)"><span class="sim-check-l w-5 h-5 rounded-sm border-2 border-slate-300 flex items-center justify-center shrink-0"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" style="opacity:0"><path d="M20 6 9 17l-5-5"/></svg></span><span class="text-sm">ブロック塀・外構が多い<span class="block text-[10px] text-slate-400">塀・門柱・土間など</span></span></div>
-                        <div class="sim-opt-l flex items-center gap-3 p-3.5 rounded-sm border-[1.5px] border-slate-200" data-add="0.08" data-label="庭木・植栽が多い" data-on="0" onclick="simToggleOpt(this)"><span class="sim-check-l w-5 h-5 rounded-sm border-2 border-slate-300 flex items-center justify-center shrink-0"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" style="opacity:0"><path d="M20 6 9 17l-5-5"/></svg></span><span class="text-sm">庭木・植栽が多い<span class="block text-[10px] text-slate-400">樹木・竹・雑草の撤去</span></span></div>
-                        <div class="sim-opt-l flex items-center gap-3 p-3.5 rounded-sm border-[1.5px] border-slate-200" data-add="0.08" data-label="残置物が多い" data-on="0" onclick="simToggleOpt(this)"><span class="sim-check-l w-5 h-5 rounded-sm border-2 border-slate-300 flex items-center justify-center shrink-0"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" style="opacity:0"><path d="M20 6 9 17l-5-5"/></svg></span><span class="text-sm">家具・家電などの残置物が多い<span class="block text-[10px] text-slate-400">室内に物が残っている</span></span></div>
-                        <div class="sim-opt-l flex items-center gap-3 p-3.5 rounded-sm border-[1.5px] border-slate-200" data-add="0.12" data-label="前面道路が狭い" data-on="0" onclick="simToggleOpt(this)"><span class="sim-check-l w-5 h-5 rounded-sm border-2 border-slate-300 flex items-center justify-center shrink-0"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" style="opacity:0"><path d="M20 6 9 17l-5-5"/></svg></span><span class="text-sm">前面道路が狭い・重機が入りにくい<span class="block text-[10px] text-slate-400">手壊し作業が増える</span></span></div>
-                        <div class="sim-opt-l flex items-center gap-3 p-3.5 rounded-sm border-[1.5px] border-slate-200" data-add="0.05" data-label="浄化槽・便槽あり" data-on="0" onclick="simToggleOpt(this)"><span class="sim-check-l w-5 h-5 rounded-sm border-2 border-slate-300 flex items-center justify-center shrink-0"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" style="opacity:0"><path d="M20 6 9 17l-5-5"/></svg></span><span class="text-sm">浄化槽・便槽がある<span class="block text-[10px] text-slate-400">地中埋設物の撤去</span></span></div>
+
+                <!-- STEP4 条件 -->
+                <div class="w-panel" id="w-p4">
+                    <p class="text-base md:text-lg font-bold serif mb-1">当てはまるものはありますか？</p>
+                    <p class="text-xs text-slate-400 mb-5">なければそのまま「次へ」</p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3" id="w-options">
+                        <button type="button" class="w-opt text-left flex items-center gap-3 p-3.5 rounded-sm border-2 border-slate-200 transition-colors" data-add="0.15" data-label="アスベストの可能性" onclick="this.classList.toggle('on')"><span class="w-chk">✓</span><span class="text-sm">アスベスト含有の可能性<span class="block text-[10px] text-slate-400">古い外壁・屋根材／別途調査</span></span></button>
+                        <button type="button" class="w-opt text-left flex items-center gap-3 p-3.5 rounded-sm border-2 border-slate-200 transition-colors" data-add="0.10" data-label="ブロック塀・外構が多い" onclick="this.classList.toggle('on')"><span class="w-chk">✓</span><span class="text-sm">ブロック塀・外構が多い<span class="block text-[10px] text-slate-400">塀・門柱・土間など</span></span></button>
+                        <button type="button" class="w-opt text-left flex items-center gap-3 p-3.5 rounded-sm border-2 border-slate-200 transition-colors" data-add="0.08" data-label="庭木・植栽が多い" onclick="this.classList.toggle('on')"><span class="w-chk">✓</span><span class="text-sm">庭木・植栽が多い<span class="block text-[10px] text-slate-400">樹木・竹・雑草の撤去</span></span></button>
+                        <button type="button" class="w-opt text-left flex items-center gap-3 p-3.5 rounded-sm border-2 border-slate-200 transition-colors" data-add="0.08" data-label="残置物が多い" onclick="this.classList.toggle('on')"><span class="w-chk">✓</span><span class="text-sm">家具・家電などの残置物が多い<span class="block text-[10px] text-slate-400">室内に物が残っている</span></span></button>
+                        <button type="button" class="w-opt text-left flex items-center gap-3 p-3.5 rounded-sm border-2 border-slate-200 transition-colors" data-add="0.12" data-label="前面道路が狭い" onclick="this.classList.toggle('on')"><span class="w-chk">✓</span><span class="text-sm">前面道路が狭い・重機が入りにくい<span class="block text-[10px] text-slate-400">手壊し作業が増える</span></span></button>
+                        <button type="button" class="w-opt text-left flex items-center gap-3 p-3.5 rounded-sm border-2 border-slate-200 transition-colors" data-add="0.05" data-label="浄化槽・便槽あり" onclick="this.classList.toggle('on')"><span class="w-chk">✓</span><span class="text-sm">浄化槽・便槽がある<span class="block text-[10px] text-slate-400">地中埋設物の撤去</span></span></button>
+                    </div>
+                    <div class="flex justify-between items-center mt-6">
+                        <button type="button" class="text-slate-400 text-sm font-bold" onclick="wNext(3)">← 前にもどる</button>
+                        <button type="button" class="bg-[#890a1e] text-white px-8 py-3.5 rounded-sm font-bold tracking-wider hover:bg-[#6f0818] transition-colors" onclick="wNext(5)">次へ →</button>
                     </div>
                 </div>
-                <!-- STEP4 名前・メール -->
-                <div class="bg-slate-50 border border-slate-200 rounded-lg p-5 md:p-6 mb-6">
-                    <p class="flex items-center gap-3 mb-2"><span class="bg-[#890a1e] text-white text-xs font-bold w-7 h-7 flex items-center justify-center rounded-full serif">4</span><span class="text-base font-bold serif">お名前とメールアドレス</span></p>
-                    <p class="text-xs text-slate-500 mb-4 leading-relaxed">結果の表示にはご入力が必要です。担当より、より正確なお見積のご案内も可能です。</p>
+
+                <!-- STEP5 時期 -->
+                <div class="w-panel" id="w-p5">
+                    <p class="text-base md:text-lg font-bold serif mb-5">解体は、いつごろをお考えですか？</p>
+                    <div class="grid grid-cols-2 md:grid-cols-3 gap-3" id="w-timings">
+                        <button type="button" class="w-pick rounded-md py-4 px-2 text-center border-2 border-slate-200 font-bold text-sm transition-colors" onclick="wPick(this,'w-timings');W.timing='1ヶ月以内';wNext(6)">1ヶ月以内</button>
+                        <button type="button" class="w-pick rounded-md py-4 px-2 text-center border-2 border-slate-200 font-bold text-sm transition-colors" onclick="wPick(this,'w-timings');W.timing='2ヶ月以内';wNext(6)">2ヶ月以内</button>
+                        <button type="button" class="w-pick rounded-md py-4 px-2 text-center border-2 border-slate-200 font-bold text-sm transition-colors" onclick="wPick(this,'w-timings');W.timing='3ヶ月以内';wNext(6)">3ヶ月以内</button>
+                        <button type="button" class="w-pick rounded-md py-4 px-2 text-center border-2 border-slate-200 font-bold text-sm transition-colors" onclick="wPick(this,'w-timings');W.timing='半年以内';wNext(6)">半年以内</button>
+                        <button type="button" class="w-pick rounded-md py-4 px-2 text-center border-2 border-slate-200 font-bold text-sm transition-colors" onclick="wPick(this,'w-timings');W.timing='1年以内';wNext(6)">1年以内</button>
+                        <button type="button" class="w-pick rounded-md py-4 px-2 text-center border-2 border-slate-200 font-bold text-sm transition-colors" onclick="wPick(this,'w-timings');W.timing='未定・情報収集中';wNext(6)">未定・情報収集中</button>
+                    </div>
+                    <div class="flex justify-between items-center mt-6"><button type="button" class="text-slate-400 text-sm font-bold" onclick="wNext(4)">← 前にもどる</button><span></span></div>
+                </div>
+
+                <!-- STEP6 場所・連絡先 -->
+                <div class="w-panel" id="w-p6">
+                    <p class="text-base md:text-lg font-bold serif mb-5">最後に、建物の場所と連絡先を教えてください</p>
+                    <select id="w-city" class="w-full border-2 border-slate-300 rounded-sm px-4 py-3 text-sm focus:border-slate-900 focus:outline-none bg-white mb-3">
+                        <option value="">建物のある市町を選ぶ</option>
+                        <option>松山市</option><option>伊予市</option><option>東温市</option><option>砥部町</option>
+                        <option>松前町</option><option>今治市</option><option>西条市</option><option>その他（愛媛県内）</option>
+                    </select>
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
-                        <input type="text" id="sim-name" placeholder="お名前（例：成王 太郎）" class="border-2 border-slate-300 rounded-sm px-4 py-3 text-sm focus:border-slate-900 focus:outline-none">
-                        <input type="email" id="sim-email" placeholder="メールアドレス" class="border-2 border-slate-300 rounded-sm px-4 py-3 text-sm focus:border-slate-900 focus:outline-none">
+                        <input type="text" id="w-name" placeholder="お名前（例：成王 太郎）" class="border-2 border-slate-300 rounded-sm px-4 py-3 text-sm focus:border-slate-900 focus:outline-none">
+                        <input type="email" id="w-email" placeholder="メールアドレス" class="border-2 border-slate-300 rounded-sm px-4 py-3 text-sm focus:border-slate-900 focus:outline-none">
                     </div>
-                    <button type="button" id="sim-unlock-btn" onclick="simUnlock()" class="w-full mt-4 bg-slate-900 text-white py-4 rounded-sm font-bold tracking-widest hover:bg-slate-700 transition-colors flex items-center justify-center gap-2">
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
-                        見積結果を見る
-                    </button>
-                    <p id="sim-error" class="text-xs text-[#890a1e] font-bold mt-2 text-center hidden">必須入力です</p>
+                    <p class="text-xs text-slate-500 mt-3 leading-relaxed">結果の表示にはご入力が必要です。担当より、より正確なお見積のご案内も可能です。</p>
+                    <div class="flex justify-between items-center mt-6">
+                        <button type="button" class="text-slate-400 text-sm font-bold" onclick="wNext(5)">← 前にもどる</button>
+                        <button type="button" class="bg-[#890a1e] text-white px-8 py-3.5 rounded-sm font-bold tracking-wider hover:bg-[#6f0818] transition-colors" onclick="wResult()">査定結果を見る</button>
+                    </div>
+                    <p id="wiz-error" class="text-xs text-[#890a1e] font-bold mt-3 text-center hidden">市町・お名前・メールアドレス・広さをご確認ください</p>
                 </div>
+
                 <!-- 結果 -->
-                <div class="bg-dark text-white rounded-lg p-8 md:p-10 text-center">
-                    <p class="text-blue-300 text-xs tracking-[0.3em] font-bold uppercase mb-3">解体費用の目安（税込）</p>
-                    <div id="sim-result" class="serif font-bold leading-tight mb-2"><span class="text-xl sm:text-2xl md:text-3xl text-slate-300 whitespace-nowrap">建物情報を入力してください</span></div>
-                    <p id="sim-result-note" class="text-[11px] text-slate-400 tracking-wider"></p>
-                </div>
-                <p class="text-[11px] text-slate-400 leading-relaxed tracking-wider mt-5">※ 実績データに基づく目安です。建物の状態・立地・付帯工事・廃材量などにより実際の金額は変動します。正確な金額は無料の現地調査・お見積にてご確認ください。</p>
-                <div class="flex flex-col sm:flex-row gap-3 mt-6">
-                    <a href="tel:0899246604" class="flex-1 flex items-center justify-center gap-2 bg-slate-900 text-white py-4 rounded-sm font-bold tracking-widest hover:bg-slate-700 transition-colors"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>電話で相談（無料）</a>
-                    <a href="#contact" class="flex-1 flex items-center justify-center gap-2 bg-white border-2 border-slate-900 text-slate-900 py-4 rounded-sm font-bold tracking-widest hover:bg-slate-50 transition-colors"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>フォームで見積依頼</a>
+                <div class="w-panel" id="w-p7">
+                    <div class="bg-dark text-white rounded-lg p-8 md:p-10 text-center">
+                        <p class="text-blue-300 text-xs tracking-[0.3em] font-bold uppercase mb-3">解体費用のAI査定（税込・目安）</p>
+                        <div id="w-result" class="serif font-bold leading-tight mb-2"></div>
+                        <p id="w-result-note" class="text-[11px] text-slate-400 tracking-wider"></p>
+                    </div>
+                    <p class="text-[11px] text-slate-400 leading-relaxed tracking-wider mt-5">※ 実績データに基づく自動概算です。建物の状態・立地・付帯工事・廃材量などにより実際の金額は変動します。正確な金額は無料の現地調査・お見積にてご確認ください。</p>
+                    <div class="flex flex-col sm:flex-row gap-3 mt-6">
+                        <a href="tel:0899246604" class="flex-1 flex items-center justify-center gap-2 bg-slate-900 text-white py-4 rounded-sm font-bold tracking-widest hover:bg-slate-700 transition-colors">電話で相談（無料）</a>
+                        <button type="button" class="flex-1 flex items-center justify-center gap-2 bg-white border-2 border-slate-900 text-slate-900 py-4 rounded-sm font-bold tracking-widest hover:bg-slate-50 transition-colors" onclick="wRestart()">もう一度査定する</button>
+                    </div>
                 </div>
               </div>
             </div>
@@ -278,10 +367,12 @@
                 <a href="saijo.html" title="西条市の解体補助金｜対象診断・申請方法の解説" class="block bg-white border-2 border-slate-200 hover:border-[#890a1e] rounded-lg py-6 font-bold text-lg shadow-sm transition-all hover:-translate-y-1">西条市</a>
             </div>
 
-            <!-- ===== 関連サイト：松山解体ガイド（補助金申請キット） ===== -->
-            <p class="mt-10 text-sm text-slate-600 leading-loose max-w-2xl mx-auto">
-                松山市で申請をお考えの方は、当社運営の無料サイト「<a href="https://matsuyama-kaitai.com/hojokin.html" title="松山市の解体補助金 申請キットを無料で自動作成｜松山解体ガイド" class="text-[#890a1e] font-bold underline underline-offset-4 hover:opacity-70 transition-opacity">松山解体ガイド</a>」で、<br>申請に必要な書類リスト・記入見本・スケジュールをその場で自動作成できます。
-            </p>
+            <!-- ===== 補助金 申請準備ナビ ===== -->
+            <div class="mt-10 max-w-2xl mx-auto bg-white border-2 border-[#890a1e] rounded-lg p-6 md:p-7 text-center shadow-sm">
+                <p class="font-bold serif text-lg md:text-xl text-slate-900 mb-1">申請の準備は、質問に答えるだけ。</p>
+                <p class="text-sm text-slate-600 mb-5 leading-relaxed">松山市で申請をお考えの方へ。必要書類のチェックリスト・記入見本・スケジュールを、<br class="hidden md:inline">あなたの状況に合わせて無料で自動作成します。</p>
+                <a href="hojokin-navi.html" title="松山市の解体補助金 必要書類リストを無料で自動作成" class="inline-block bg-[#890a1e] text-white font-bold text-sm px-7 py-3.5 rounded-sm tracking-wider hover:bg-[#6f0818] transition-colors shadow-md">補助金 申請準備ナビを使う →</a>
+            </div>
         </div>
     </section>
     <!-- ===== 対応工事 ===== -->
@@ -316,6 +407,16 @@
         </div>
     </section>
     <!-- ===== よくあるご質問 ===== -->
+    <!-- ===== お役立ちコラム ===== -->
+    <section id="column" class="py-16 md:py-24 px-6 bg-white border-t border-slate-100">
+        <div class="max-w-3xl mx-auto text-center">
+            <span class="inline-block bg-[#890a1e] text-white text-xs md:text-sm font-bold tracking-widest px-5 py-2 rounded-sm mb-4">お役立ちコラム</span>
+            <h3 class="text-2xl md:text-3xl font-bold serif mb-3 text-slate-900">解体の「知りたい」に答えます</h3>
+            <p class="text-sm text-slate-500 tracking-wider mb-8">費用相場・補助金・手続きのギモンを、わかりやすく解説します。</p>
+            <div id="col-latest" class="max-w-2xl mx-auto mb-8"></div>
+            <a href="column.html" class="inline-flex items-center justify-center gap-2 bg-slate-900 text-white px-8 py-4 rounded-sm font-bold tracking-wider hover:bg-slate-700 transition-colors">コラム一覧を見る →</a>
+        </div>
+    </section>
     <section id="faq" class="py-16 md:py-24 px-6 bg-slate-50">
         <div class="max-w-3xl mx-auto">
             <div class="fade-in text-center mb-8 md:mb-10">
@@ -471,10 +572,11 @@
                     <div>
                         <p class="serif font-bold text-slate-900 mb-3 border-b border-slate-200 pb-2">サービス</p>
                         <ul class="space-y-2 text-slate-500">
-                            <li><a href="#simulator" class="hover:text-[#890a1e] transition-colors">見積シミュレーション</a></li>
+                            <li><a href="#simulator" class="hover:text-[#890a1e] transition-colors">AIかんたん査定（解体費用）</a></li>
                             <li><a href="#service" class="hover:text-[#890a1e] transition-colors">対応している解体工事</a></li>
                             <li><a href="#contact" class="hover:text-[#890a1e] transition-colors">無料お見積り・ご相談</a></li>
-                            <li><a href="https://matsuyama-kaitai.com/" title="松山の解体費用AI査定・補助金申請キット｜松山解体ガイド" class="hover:text-[#890a1e] transition-colors">松山解体ガイド（解体費用AI査定）</a></li>
+                            <li><a href="hojokin-navi.html" class="hover:text-[#890a1e] transition-colors">補助金 申請準備ナビ</a></li>
+                            <li><a href="column.html" class="hover:text-[#890a1e] transition-colors">お役立ちコラム</a></li>
                         </ul>
                     </div>
                     <div>
@@ -521,68 +623,92 @@
             });
         });
         // 見積シミュレーター用処理
-        const SIM={rate:50000,structName:'木造',unit:'tsubo',SQM:3.305785,MIN:300000,unlocked:false};
-        function simSelectStruct(btn){
-            document.querySelectorAll('#sim-structs .struct-card').forEach(b=>b.classList.remove('active'));
-            btn.classList.add('active');
-            SIM.rate=parseFloat(btn.dataset.rate);SIM.structName=btn.dataset.name;simCalc();
+        /* ===== AIかんたん査定ウィザード ===== */
+        const W={low:40000,high:50000,struct:'木造',floors:2,sizeMode:'tsubo',unit:'tsubo',SQM:3.305785,MIN:300000,madoriTsubo:0,madoriName:'',timing:''};
+        const MADORI={'2DK以下':{1:12,2:15,3:18},'3DK':{1:16,2:20,3:24},'3LDK':{1:20,2:28,3:33},'4LDK':{1:26,2:35,3:42},'5LDK以上':{1:32,2:42,3:50}};
+        function wPick(btn,gid){document.querySelectorAll('#'+gid+' .w-pick').forEach(b=>b.classList.remove('sel'));btn.classList.add('sel');}
+        function wStruct(btn){W.low=parseFloat(btn.dataset.low);W.high=parseFloat(btn.dataset.high);W.struct=btn.dataset.name;wPick(btn,'w-structs');wNext(2);}
+        function wNext(n){
+            for(let i=1;i<=7;i++){const p=document.getElementById('w-p'+i);if(p)p.classList.toggle('on',i===n);}
+            const no=document.getElementById('w-no'),bar=document.getElementById('w-bar');
+            if(n<=6){no.textContent=n;bar.style.width=Math.round(n/6*100)+'%';}else{no.textContent='✓';bar.style.width='100%';}
+            if(W.sizeMode==='madori'&&n===3)wMadoriRefresh();
         }
-        function simSetUnit(u){
-            SIM.unit=u;
-            const t=document.getElementById('sim-unit-tsubo'),s=document.getElementById('sim-unit-sqm');
+        function wSizeMode(m){
+            W.sizeMode=m;
+            const t=document.getElementById('w-tab-tsubo'),d=document.getElementById('w-tab-madori');
+            const on='flex-1 py-3 rounded-full border-2 border-slate-900 bg-slate-900 text-white font-bold text-sm';
+            const off='flex-1 py-3 rounded-full border-2 border-slate-200 bg-white text-slate-500 font-bold text-sm';
+            t.className=(m==='tsubo')?on:off; d.className=(m==='madori')?on:off;
+            document.getElementById('w-size-tsubo').style.display=m==='tsubo'?'block':'none';
+            document.getElementById('w-size-madori').style.display=m==='madori'?'block':'none';
+            if(m==='madori')wMadoriRefresh();
+        }
+        function wMadori(name){W.madoriName=name;wMadoriRefresh();}
+        function wMadoriRefresh(){
+            if(!W.madoriName)return;
+            W.madoriTsubo=MADORI[W.madoriName][W.floors]||MADORI[W.madoriName][2];
+            const el=document.getElementById('madori-est');
+            el.style.display='block';
+            el.textContent='→ 推定：約'+W.madoriTsubo+'坪（'+W.madoriName+'・'+(W.floors===1?'平屋':W.floors+'階建て')+'）';
+        }
+        function wTsubo(){
+            if(W.sizeMode==='madori')return W.madoriTsubo||0;
+            const v=parseFloat(document.getElementById('w-area').value);
+            if(!v||v<=0)return 0;
+            return W.unit==='tsubo'?v:v/W.SQM;
+        }
+        function wUnit(u){
+            W.unit=u;
+            const t=document.getElementById('w-unit-tsubo'),s=document.getElementById('w-unit-sqm');
             if(u==='tsubo'){t.className='px-4 py-3 bg-slate-900 text-white';s.className='px-4 py-3 bg-white text-slate-500';}
             else{s.className='px-4 py-3 bg-slate-900 text-white';t.className='px-4 py-3 bg-white text-slate-500';}
-            simCalc();
         }
-        function simToggleOpt(el){
-            const on=el.getAttribute('data-on')==='1';
-            if(on){el.setAttribute('data-on','0');el.style.borderColor='#e2e8f0';el.style.background='#fff';el.querySelector('.sim-check-l').style.background='#fff';el.querySelector('.sim-check-l').style.borderColor='#cbd5e1';el.querySelector('svg').style.opacity='0';}
-            else{el.setAttribute('data-on','1');el.style.borderColor='#0f172a';el.style.background='#f8fafc';el.querySelector('.sim-check-l').style.background='#0f172a';el.querySelector('.sim-check-l').style.borderColor='#0f172a';el.querySelector('svg').style.opacity='1';}
-            simCalc();
+        function wCheckSize(){
+            if(wTsubo()>0){wNext(4);}
+            else{alert(W.sizeMode==='madori'?'間取りを選んでください':'坪数（または㎡）を入力してください');}
         }
-        function simYen(n){return '¥'+Math.round(n).toLocaleString('ja-JP');}
-        function simData(){
-            const areaInput=parseFloat(document.getElementById('sim-area').value);
-            let addRatio=0;const labels=[];
-            document.querySelectorAll('#sim-options .sim-opt-l').forEach(o=>{if(o.getAttribute('data-on')==='1'){addRatio+=parseFloat(o.dataset.add);labels.push(o.dataset.label);}});
-            return {areaInput,addRatio,labels};
-        }
-        function simCalc(){
-            const {areaInput,addRatio,labels}=simData();
-            const resultEl=document.getElementById('sim-result'),noteEl=document.getElementById('sim-result-note');
-            if(!SIM.unlocked){resultEl.innerHTML='<span class="text-xl sm:text-2xl md:text-3xl text-slate-300 whitespace-nowrap">建物情報を入力してください</span>';noteEl.textContent='';return null;}
-            if(!areaInput||areaInput<=0){resultEl.innerHTML='<span class="text-xl sm:text-2xl md:text-3xl text-slate-300 whitespace-nowrap">延床面積を入力してください</span>';noteEl.textContent='';return null;}
-            let tsubo=SIM.unit==='tsubo'?areaInput:areaInput/SIM.SQM;
-            let total=tsubo*SIM.rate*(1+addRatio);
-            if(total<SIM.MIN)total=SIM.MIN;
-            const low=Math.round(total*0.85/10000)*10000, high=Math.round(total*1.15/10000)*10000;
-            resultEl.innerHTML='<span class="text-3xl md:text-5xl text-white">'+simYen(low)+'</span><span class="text-xl md:text-2xl text-slate-400 mx-2">〜</span><span class="text-3xl md:text-5xl text-white">'+simYen(high)+'</span>';
-            const td=Math.round(tsubo*10)/10;
-            noteEl.textContent='想定延床：約'+td+'坪（'+SIM.structName+'）'+(addRatio>0?'／追加条件 +'+Math.round(addRatio*100)+'%':'')+'（税込・目安）';
-            return {tsubo:td,low,high,labels};
-        }
-        function simUnlock(){
-            const name=document.getElementById('sim-name').value.trim();
-            const email=document.getElementById('sim-email').value.trim();
-            const err=document.getElementById('sim-error');
+        function wYen(n){return '¥'+Math.round(n).toLocaleString('ja-JP');}
+        function wResult(){
+            const name=document.getElementById('w-name').value.trim();
+            const email=document.getElementById('w-email').value.trim();
+            const city=document.getElementById('w-city').value;
+            const err=document.getElementById('wiz-error');
             const emailOk=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
-            const area=parseFloat(document.getElementById('sim-area').value);
-            if(!name||!emailOk||!area||area<=0){err.classList.remove('hidden');return;}
+            const tsubo=wTsubo();
+            if(!name||!emailOk||!city||tsubo<=0){err.classList.remove('hidden');return;}
             err.classList.add('hidden');
-            SIM.unlocked=true;
-            const d=simCalc();
+            let addRatio=0;const labels=[];
+            document.querySelectorAll('#w-options .w-opt.on').forEach(o=>{addRatio+=parseFloat(o.dataset.add);labels.push(o.dataset.label);});
+            let lowT=tsubo*W.low*(1+addRatio), highT=tsubo*W.high*(1+addRatio);
+            if(lowT<W.MIN)lowT=W.MIN; if(highT<W.MIN)highT=W.MIN;
+            const low=Math.round(lowT/10000)*10000, high=Math.round(highT/10000)*10000;
+            const td=Math.round(tsubo*10)/10;
+            document.getElementById('w-result').innerHTML='<span class="text-3xl md:text-5xl text-white">'+wYen(low)+'</span><span class="text-xl md:text-2xl text-slate-400 mx-2">〜</span><span class="text-3xl md:text-5xl text-white">'+wYen(high)+'</span>';
+            document.getElementById('w-result-note').textContent='想定延床：約'+td+'坪（'+W.struct+'・'+(W.floors===1?'平屋':W.floors+'階建て')+(W.sizeMode==='madori'?'・間取りから推定':'')+'）'+(addRatio>0?'／追加条件 +'+Math.round(addRatio*100)+'%':'');
             try{
                 fetch('https://formsubmit.co/ajax/naruo.kaitai@gmail.com',{
                     method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
-                    body:JSON.stringify({_subject:'【見積シミュレーション】新規リード',_template:'table',
-                        お名前:name,メールアドレス:email,建物構造:SIM.structName,
-                        延床面積:(d?d.tsubo:'')+'坪',該当条件:(d&&d.labels.length?d.labels.join('、'):'なし'),
-                        費用目安:(d?simYen(d.low)+'〜'+simYen(d.high):'')})
+                    body:JSON.stringify({_subject:'【AIかんたん査定】新規リード',_template:'table',
+                        お名前:name,メールアドレス:email,市町:city,建物構造:W.struct,
+                        階数:(W.floors===1?'平屋':W.floors+'階建て'),延床:'約'+td+'坪'+(W.sizeMode==='madori'?'（間取りから推定）':''),
+                        該当条件:(labels.length?labels.join('、'):'なし'),希望時期:W.timing||'未回答',自動査定額:wYen(low)+'〜'+wYen(high)})
                 }).catch(()=>{});
             }catch(e){}
-            document.getElementById('sim-result').scrollIntoView({behavior:'smooth',block:'center'});
+            wNext(7);
+            document.getElementById('simulator').scrollIntoView({behavior:'smooth',block:'start'});
         }
-        simSetUnit('tsubo');simCalc();
+        function wRestart(){wNext(1);}
+
+        /* ===== 最新コラム3件をトップに自動表示 ===== */
+        try{
+            fetch('column.html').then(function(r){return r.ok?r.text():Promise.reject();}).then(function(t){
+                var d=new DOMParser().parseFromString(t,'text/html');
+                var cards=Array.prototype.slice.call(d.querySelectorAll('a.card'),0,3);
+                var box=document.getElementById('col-latest');
+                if(box&&cards.length){cards.forEach(function(c){box.appendChild(document.importNode(c,true));});}
+            }).catch(function(){});
+        }catch(e){}
         // FAQ用処理
         const FAQ=[
             {cat:'flow',c:'解体の流れ',q:'お問い合わせから工事完了までの流れは？',a:'①お問い合わせ・ご相談 → ②現地調査（無料）→ ③お見積提出 → ④ご契約 → ⑤近隣へのご挨拶・各種届出 → ⑥解体工事 → ⑦廃材の分別・搬出 → ⑧整地・お引き渡し、という流れです。各段階でご不明な点は丁寧にご説明します。'},
