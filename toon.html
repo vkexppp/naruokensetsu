@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>東温市の解体・空き家解体補助金の現状と使える制度｜成王建設</title>
-    <meta name="description" content="東温市の空き家解体に使える補助金を解説。2026年11月時点で解体そのものへの一般補助はありませんが、移住者向けの建替補助（解体費の2分の1・上限50万円）などがあります。補助金なしで安く解体するコツも紹介。">
+    <meta name="description" content="東温市の空き家解体に使える補助金を解説。2026年12月時点で解体そのものへの一般補助はありませんが、移住者向けの建替補助（解体費の2分の1・上限50万円）などがあります。補助金なしで安く解体するコツも紹介。">
     <link rel="canonical" href="https://naruo-kaitai.com/toon.html">
     <link rel="icon" type="image/png" href="logo.png?v=16">
     <script src="https://cdn.tailwindcss.com"></script>
@@ -45,7 +45,7 @@
         <!-- 結論 -->
         <div class="max-w-2xl mx-auto mt-8 bg-slate-50 border-2 border-slate-300 rounded-lg p-6 md:p-7">
             <p class="font-bold serif text-slate-900 text-base md:text-lg mb-2">先に結論から。</p>
-            <p class="text-sm text-slate-700 leading-relaxed"><span class="inline-block">東温市には今のところ、</span><span class="inline-block">空き家の解体そのものに使える</span><span class="inline-block">一般向けの補助金は<b class="text-[#890a1e]">ありません</b></span><span class="inline-block">（2026年11月時点・当社調べ）。</span></p>
+            <p class="text-sm text-slate-700 leading-relaxed"><span class="inline-block">東温市には今のところ、</span><span class="inline-block">空き家の解体そのものに使える</span><span class="inline-block">一般向けの補助金は<b class="text-[#890a1e]">ありません</b></span><span class="inline-block">（2026年12月時点・当社調べ）。</span></p>
             <p class="text-sm text-slate-700 leading-relaxed mt-2"><span class="inline-block">ただし、条件が合えば使える制度が2つあります。</span><span class="inline-block">また、補助金がなくても解体費用を抑えるコツがあります。</span><span class="inline-block">順番にご紹介します。</span></p>
         </div>
 
@@ -70,7 +70,7 @@
                 <h2 class="font-bold serif text-lg md:text-xl text-slate-900 mb-3">危険ブロック塀等の撤去補助</h2>
                 <p class="text-sm text-slate-600 leading-relaxed mb-4"><span class="inline-block">通学路などに面した危険なブロック塀の</span><span class="inline-block">撤去・建替えに、</span><span class="inline-block">費用の<b class="text-[#890a1e]">3分の2・上限30万円</b>が補助されます。</span></p>
                 <ul class="text-xs text-slate-500 leading-relaxed space-y-1">
-                    <li>・今年度の受付：2026年12月28日まで（先着7件）</li>
+                    <li id="bk-uke">・今年度の受付：2026年12月28日まで（先着7件）</li>
                     <li>・対象は塀と基礎の部分のみ（門扉・門柱は対象外）</li>
                 </ul>
             </div>
@@ -100,8 +100,17 @@
         </section>
 
         <p class="text-[11px] text-slate-400 text-center leading-relaxed max-w-2xl mx-auto mt-10">
-            ※本ページは東温市公式サイトの公開情報をもとに作成しています（2026年11月28日更新）。制度は変わる場合があります。最新情報は<a href="https://www.city.toon.ehime.jp/soshiki/17/6668.html" target="_blank" rel="noopener noreferrer" class="underline">東温市公式サイト</a>または都市整備課（089-964-4412）でご確認ください。
+            ※本ページは東温市公式サイトの公開情報をもとに作成しています（2026年12月27日更新）。制度は変わる場合があります。最新情報は<a href="https://www.city.toon.ehime.jp/soshiki/17/6668.html" target="_blank" rel="noopener noreferrer" class="underline">東温市公式サイト</a>または都市整備課（089-964-4412）でご確認ください。
         </p>
     </main>
+    <script>
+    /* ブロック塀撤去補助の受付終了後（2026/12/29〜）は自動で表示を切り替え */
+    try{
+      if(new Date() >= new Date('2026-12-29T00:00:00+09:00')){
+        var bk=document.getElementById('bk-uke');
+        if(bk)bk.innerHTML='・今年度の受付は終了しました（次回の募集は市の発表をご確認ください）';
+      }
+    }catch(e){}
+    </script>
 </body>
 </html>
