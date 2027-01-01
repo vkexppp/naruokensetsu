@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://naruo-kaitai.com/</loc>
-    <lastmod>2026-11-28</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://naruo-kaitai.com/matsuyama.html</loc>
@@ -71,5 +71,45 @@
   <url>
     <loc>https://naruo-kaitai.com/kiji08.html</loc>
     <lastmod>2026-11-28</lastmod>
+  </url>
+  <url>
+    <loc>https://naruo-kaitai.com/jirei.html</loc>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://naruo-kaitai.com/jirei01.html</loc>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://naruo-kaitai.com/kiji09.html</loc>
+    <lastmod>2026-12-02</lastmod>
+  </url>
+  <url>
+    <loc>https://naruo-kaitai.com/kiji10.html</loc>
+    <lastmod>2026-12-09</lastmod>
+  </url>
+  <url>
+    <loc>https://naruo-kaitai.com/kiji11.html</loc>
+    <lastmod>2026-12-12</lastmod>
+  </url>
+  <url>
+    <loc>https://naruo-kaitai.com/kiji12.html</loc>
+    <lastmod>2026-12-16</lastmod>
+  </url>
+  <url>
+    <loc>https://naruo-kaitai.com/kiji13.html</loc>
+    <lastmod>2026-12-19</lastmod>
+  </url>
+  <url>
+    <loc>https://naruo-kaitai.com/kiji14.html</loc>
+    <lastmod>2026-12-23</lastmod>
+  </url>
+  <url>
+    <loc>https://naruo-kaitai.com/kiji15.html</loc>
+    <lastmod>2026-12-26</lastmod>
+  </url>
+  <url>
+    <loc>https://naruo-kaitai.com/kiji31.html</loc>
+    <lastmod>2026-12-04</lastmod>
   </url>
 </urlset>
