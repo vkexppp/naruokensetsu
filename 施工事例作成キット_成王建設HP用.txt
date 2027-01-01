@@ -1,5 +1,5 @@
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-成王建設HP 施工事例作成キット v1（2027.1.1作成）
+成王建設HP 施工事例作成キット v1.1（2027.1.1更新）
 工事が終わったら、写真を選んでAIに貼るだけで事例ページができます。
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
@@ -177,9 +177,6 @@ https://naruo-kaitai.com/jireiXX.html を付ける。コードブロックで。
             <p class="text-center mt-6"><a href="jirei.html" class="text-sm font-bold text-[#890a1e] underline underline-offset-4">← 施工事例一覧にもどる</a></p>
         </section>
 
-        <p class="text-[11px] text-slate-400 text-center leading-relaxed max-w-2xl mx-auto mt-10">
-            ※ご依頼主様の掲載許可をいただいた現場のみ、社名・個人名を伏せてご紹介しています。
-        </p>
     </main>
 </body>
 </html>
